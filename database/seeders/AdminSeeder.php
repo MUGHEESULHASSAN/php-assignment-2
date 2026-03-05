@@ -3,17 +3,13 @@
 namespace Database\Seeders;
 
 use App\Models\Admin;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
 class AdminSeeder extends Seeder
 {
-    /**
-     * Run the database seeds.
-     */
     public function run(): void
     {
-        $admin = [
+        $admin = Admin::create([
             'name' => 'admin',
             'email' => 'admin@gmail.com',
             'password' => bcrypt('password'),
@@ -23,7 +19,9 @@ class AdminSeeder extends Seeder
             'created_by' => '',
             'address' => '',
             'created_at' => date('Y-m-d H:i:s')
-        ];
-        Admin::insert($admin);
+        ]);
+
+        // Assign super_admin role
+        $admin->assignRole('super_admin');
     }
 }

@@ -2,10 +2,6 @@
 
 namespace Database\Seeders;
 
-use App\Models\ProductVariant;
-use App\Models\ProductVariantItem;
-use App\Models\User;
-// use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
 class DatabaseSeeder extends Seeder
@@ -15,17 +11,11 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
-
-        //$this->call(AdminSeeder::class);
-        //$this->call(UserSeeder::class);
-        //$this->call(CategorySeeder::class);
-        //$this->call(SubCategorySeeder::class);
-        //$this->call(ChildCategorySeeder::class);
-        //$this->call(BrandSeeder::class);
-        //$this->call(ProductSeeder::class);
-        //$this->call(ProductVariantSeeder::class);
-        $this->call(ProductVariantItemSeeder::class);
+        // Essential seeders - these must run in order
+        $this->call(SettingsSeeder::class);
+        $this->call(PaymentSettingsSeeder::class);
         $this->call(PermissionSeeder::class);
+        $this->call(AdminSeeder::class);
+        $this->call(UserSeeder::class);
     }
 }

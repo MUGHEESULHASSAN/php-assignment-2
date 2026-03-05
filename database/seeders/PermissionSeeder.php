@@ -2,15 +2,12 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 use Spatie\Permission\Models\Permission;
+use Spatie\Permission\Models\Role;
 
 class PermissionSeeder extends Seeder
 {
-    /**
-     * Run the database seeds.
-     */
     public function run(): void
     {
         $permissions = [
@@ -93,5 +90,9 @@ class PermissionSeeder extends Seeder
             ['id' => 83, 'name' => 'permission.delete', 'guard_name' => 'admin', 'group_name' => 'manage_roles_and_permissions'],
         ];
         Permission::insert($permissions);
+
+        // Create super admin role and assign all permissions
+        $role = Role::create(['name' => 'super_admin', 'guard_name' => 'admin']);
+        $role->givePermissionTo(Permission::all());
     }
 }
