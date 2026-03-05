@@ -25,11 +25,22 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         Paginator::useBootstrapFive();
-        $settings = Settings::first();
+        
+        // Safely load settings - handle case when database doesn't exist yet
+        try {
+            $settings = Settings::first();
+            Config::set('app.timezone', $settings->time_zone ?? 'UTC');
+        } catch (\Exception $e) {
+            $settings = null;
+            Config::set('app.timezone', 'UTC');
+        }
 
-        Config::set('app.timezone', $settings->time_zone ?? 'UTC');
-
-       $paymentSettings = PaymentSettings::all()->pluck('value', 'key')->toArray();
+        // Safely load payment settings
+        try {
+            $paymentSettings = PaymentSettings::all()->pluck('value', 'key')->toArray();
+        } catch (\Exception $e) {
+            $paymentSettings = [];
+        }
 
         // Override PayPal config if settings exist
         if ($paymentSettings) {

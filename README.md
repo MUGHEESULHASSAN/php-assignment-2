@@ -1,18 +1,29 @@
 # E-Commerce Platform - Assignment 2
 
+## Prerequisites
+
+- **PHP** >= 8.2
+- **Composer** >= 2.x
+- **Node.js** >= 18.x & npm
+
 ## Quick Start (For Professor)
 
 This project is pre-configured with SQLite database. Just run:
 
 ```bash
-# 1. Install PHP dependencies
+# 1. Install PHP dependencies (also installs npm packages and builds frontend assets)
 composer install
 
-# 2. Start the application
+# 2. Create storage symlink
+php artisan storage:link
+
+# 3. Start the application
 php artisan serve
 ```
 
-The app will be available at: **http://localhost:8000**
+The app will be available at: **http://127.0.0.1:8000**
+
+> **Note:** `composer install` automatically runs `npm install` and `npm run build` via post-install scripts, so no separate frontend build step is needed.
 
 ## Default Login Credentials
 
@@ -21,6 +32,26 @@ The app will be available at: **http://localhost:8000**
 | Admin | admin@gmail.com | password |
 | Customer | user1@gmail.com | password |
 | Vendor | vendor1@gmail.com | password |
+
+---
+
+## Development Mode
+
+For active development with hot-reloading (Vite dev server + Laravel server + queue worker):
+
+```bash
+composer dev
+```
+
+Or run them separately:
+
+```bash
+# Terminal 1 - Laravel server
+php artisan serve
+
+# Terminal 2 - Vite dev server
+npm run dev
+```
 
 ---
 
@@ -86,6 +117,7 @@ $order = $provider->createOrder([
 - **Database**: SQLite (pre-configured)
 - **Frontend**: Blade templates + Alpine.js
 - **CSS**: Tailwind CSS
+- **Build Tool**: Vite
 - **Authentication**: Laravel Breeze + Spatie Permission
 - **DataTables**: Yajra Laravel DataTables
 - **Payment**: PayPal & Stripe SDKs
@@ -103,6 +135,11 @@ app/
 database/
 ├── database.sqlite    # Pre-configured SQLite database
 └── seeders/          # Database seeders with sample data
+resources/
+├── js/               # JavaScript entry points (user.js, admin.js)
+└── views/            # Blade templates
+public/
+└── build/            # Vite-compiled assets (auto-generated)
 ```
 
 ---
