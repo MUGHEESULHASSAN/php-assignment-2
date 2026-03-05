@@ -21,11 +21,11 @@ The app will be available at **http://127.0.0.1:8000**. The SQLite database is p
 
 **Login Credentials:**
 
-| Role | Email | Password |
-|------|-------|----------|
-| Admin | admin@gmail.com | password |
-| Customer | user1@gmail.com | password |
-| Vendor | vendor1@gmail.com | password |
+| Role     | URL          | Email             | Password |
+| -------- | ------------ | ----------------- | -------- |
+| Admin    | /admin/login | admin@gmail.com   | password |
+| Customer | /login       | user1@gmail.com   | password |
+| Vendor   | /login       | vendor1@gmail.com | password |
 
 ---
 
@@ -183,14 +183,14 @@ A significant strength of this implementation is the database-driven configurati
 
 ## Technical Stack
 
-| Technology | Version | Purpose |
-|---|---|---|
-| Laravel | 12 | PHP framework |
-| Spatie Permission | 6.20 | Role-based access control |
-| Yajra DataTables | 12.0 | Server-side data tables |
-| Stripe PHP | 17.3 | Payment processing |
-| srmklive/paypal | 3.0 | PayPal integration |
-| Tailwind CSS | 3.1 | Utility-first CSS framework |
-| Alpine.js | 3.4 | Reactive frontend components |
-| Vite | 6.2 | Frontend build tool |
-| SQLite | - | Database (pre-configured) |
+| Technology        | Version | Purpose                      |
+| ----------------- | ------- | ---------------------------- |
+| Laravel           | 12      | PHP framework                |
+| Spatie Permission | 6.20    | Role-based access control    |
+| Yajra DataTables  | 12.0    | Server-side data tables      |
+| Stripe PHP        | 17.3    | Payment processing           |
+| srmklive/paypal   | 3.0     | PayPal integration           |
+| Tailwind CSS      | 3.1     | Utility-first CSS framework  |
+| Alpine.js         | 3.4     | Reactive frontend components |
+| Vite              | 6.2     | Frontend build tool          |
+| SQLite            | -       | Database (pre-configured)    |
